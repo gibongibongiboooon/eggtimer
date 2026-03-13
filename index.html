@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Egg Clock</title>
+    <meta name="description" content="A simple egg timer: soft, medium, hard." />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; script-src 'self'; style-src 'self'"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <div>
+          <h1>Egg Clock</h1>
+          <p class="sub">Soft, medium, hard. Or set your own time.</p>
+        </div>
+        <div class="status" aria-live="polite">
+          <span class="pill" id="pillState">Ready</span>
+          <span class="pill pill--muted" id="pillMode">Preset</span>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="dialWrap">
+          <svg class="dial" viewBox="0 0 120 120" role="img" aria-label="Timer progress">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="var(--accent)" />
+                <stop offset="1" stop-color="var(--accent2)" />
+              </linearGradient>
+            </defs>
+            <circle class="dial__track" cx="60" cy="60" r="46" />
+            <circle class="dial__progress" cx="60" cy="60" r="46" />
+          </svg>
+
+          <div class="dialCenter">
+            <div class="egg" aria-hidden="true"></div>
+            <div class="time" id="timeText">00:00</div>
+            <div class="hint" id="hintText">Pick a preset to begin.</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="presets" role="group" aria-label="Egg presets">
+            <button class="btn btn--chip" data-preset="soft" type="button">Soft (6:00)</button>
+            <button class="btn btn--chip" data-preset="medium" type="button">Medium (8:00)</button>
+            <button class="btn btn--chip" data-preset="hard" type="button">Hard (10:00)</button>
+          </div>
+
+          <div class="row">
+            <div class="fields" role="group" aria-label="Custom time">
+              <label class="field">
+                <span>Min</span>
+                <input id="customMin" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="0" />
+              </label>
+              <label class="field">
+                <span>Sec</span>
+                <input id="customSec" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="0" />
+              </label>
+              <button class="btn btn--ghost" id="applyCustom" type="button">Set Custom</button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn--primary" id="startPause" type="button">Start</button>
+            <button class="btn" id="reset" type="button">Reset</button>
+            <button class="btn btn--ghost" id="notify" type="button" title="Enable notifications">
+              Notify
+            </button>
+          </div>
+
+          <div class="fineprint">
+            <span id="soundState">Sound: on</span>
+            <button class="link" id="toggleSound" type="button">toggle</button>
+            <span class="dot">&middot;</span>
+            <span>Space: start/pause</span>
+            <span class="dot">&middot;</span>
+            <span>R: reset</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

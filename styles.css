@@ -1,0 +1,283 @@
+:root{
+  --bg0:#0b1220;
+  --bg1:#111a2e;
+  --card:#0f1729cc;
+  --stroke:#2a3550;
+  --text:#eaf0ff;
+  --muted:#b7c2e0;
+  --accent:#ffb84d;
+  --accent2:#ff6a3d;
+  --ok:#55f0b6;
+  --danger:#ff5f7a;
+  --shadow: 0 18px 60px rgba(0,0,0,.45);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  color:var(--text);
+  background:
+    radial-gradient(1000px 600px at 10% 10%, rgba(255,184,77,.18), transparent 55%),
+    radial-gradient(900px 650px at 85% 20%, rgba(85,240,182,.14), transparent 60%),
+    radial-gradient(800px 600px at 40% 95%, rgba(255,106,61,.14), transparent 55%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  letter-spacing: .1px;
+}
+
+.shell{
+  width:min(980px, calc(100vw - 28px));
+  margin: clamp(18px, 5vh, 52px) auto;
+}
+
+.top{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:14px;
+}
+
+h1{
+  font-size: clamp(30px, 4vw, 44px);
+  margin:0;
+  line-height:1.05;
+}
+
+.sub{
+  margin:6px 0 0;
+  color:var(--muted);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  font-size: 14px;
+}
+
+.status{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+
+.pill{
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  font-size: 12px;
+  padding:8px 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 999px;
+  background: rgba(255,255,255,.05);
+}
+.pill--muted{ color: var(--muted); }
+
+.panel{
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  overflow:hidden;
+  display:grid;
+  grid-template-columns: 1.1fr .9fr;
+}
+
+@media (max-width: 860px){
+  .panel{ grid-template-columns: 1fr; }
+}
+
+.dialWrap{
+  position:relative;
+  padding: 26px 16px 26px 22px;
+  display:grid;
+  place-items:center;
+  min-height: 360px;
+}
+
+.dial{
+  width: min(420px, 72vw);
+  height: auto;
+  filter: drop-shadow(0 16px 26px rgba(0,0,0,.42));
+}
+.dial__track{
+  fill: none;
+  stroke: rgba(255,255,255,.09);
+  stroke-width: 9;
+}
+.dial__progress{
+  fill:none;
+  stroke: url(#g);
+  stroke-width: 9;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 60px 60px;
+  stroke-dasharray: 289;
+  stroke-dashoffset: 289;
+}
+
+.dialCenter{
+  position:absolute;
+  inset: 0;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding-top: 16px;
+}
+
+.egg{
+  width: 120px;
+  height: 150px;
+  border-radius: 70px 70px 80px 80px;
+  background:
+    radial-gradient(70px 60px at 40% 35%, rgba(255,255,255,.35), transparent 60%),
+    radial-gradient(80px 60px at 60% 55%, rgba(0,0,0,.12), transparent 65%),
+    linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: inset 0 -14px 26px rgba(0,0,0,.25);
+}
+
+.time{
+  margin-top: 14px;
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: clamp(44px, 6.5vw, 58px);
+  letter-spacing: .8px;
+}
+
+.hint{
+  margin-top: 4px;
+  color: var(--muted);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  font-size: 13px;
+}
+
+.controls{
+  padding: 22px;
+  border-left: 1px solid rgba(255,255,255,.08);
+  display:flex;
+  flex-direction:column;
+  gap: 14px;
+}
+
+@media (max-width: 860px){
+  .controls{ border-left: 0; border-top: 1px solid rgba(255,255,255,.08); }
+}
+
+.presets{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.row{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.fields{
+  display:flex;
+  align-items:flex-end;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.field{
+  display:grid;
+  gap:6px;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+input{
+  width: 86px;
+  height: 42px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.18);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 16px;
+  outline: none;
+}
+input:focus{
+  border-color: rgba(255,184,77,.6);
+  box-shadow: 0 0 0 4px rgba(255,184,77,.14);
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top: 2px;
+}
+
+.btn{
+  appearance:none;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  font-size: 14px;
+  cursor:pointer;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease, filter .12s ease;
+}
+.btn:hover{ filter: brightness(1.05); }
+.btn:active{ transform: translateY(1px); }
+.btn:focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(85,240,182,.16);
+  border-color: rgba(85,240,182,.65);
+}
+
+.btn--primary{
+  border-color: rgba(255,184,77,.34);
+  background: linear-gradient(135deg, rgba(255,184,77,.92), rgba(255,106,61,.92));
+  color: #1b0f0a;
+  font-weight: 700;
+}
+
+.btn--ghost{
+  background: transparent;
+}
+
+.btn--chip{
+  border-radius: 999px;
+  padding: 10px 12px;
+}
+
+.fineprint{
+  margin-top: 6px;
+  color: rgba(234,240,255,.78);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  font-size: 12px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap: 8px;
+}
+
+.dot{ opacity:.55; }
+
+.link{
+  appearance:none;
+  border: 0;
+  background: transparent;
+  color: var(--ok);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+
+.isDone .dial__progress{
+  stroke: var(--danger);
+}
+
+.isRunning .pill#pillState{
+  border-color: rgba(85,240,182,.42);
+  background: rgba(85,240,182,.08);
+}
+
